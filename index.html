@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanvir Siddique — Senior Software Engineer · Flutter & Industrial HMI</title>
+<meta name="description" content="Senior software engineer in Bamberg, Germany. 7+ years building Flutter apps and industrial HMI systems connected to Siemens S7 PLCs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14181e;
+    --panel:#1b2129;
+    --panel-2:#20272f;
+    --line:#2c3540;
+    --text:#dde3ea;
+    --muted:#8a94a0;
+    --run:#3fd97f;      /* status: running */
+    --warn:#f2b035;     /* status: highlight */
+    --link:#6fc3e8;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--warn);outline-offset:3px;border-radius:2px}
+
+  /* language switching */
+  [data-lang="en"] .de{display:none!important}
+  [data-lang="de"] .en{display:none!important}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ── status bar ─────────────────────────── */
+  .statusbar{position:sticky;top:0;z-index:10;background:rgba(20,24,30,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .statusbar .wrap{display:flex;align-items:center;gap:20px;height:52px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--run);box-shadow:0 0 6px var(--run);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.led{animation:none}}
+  .sb-item{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .sb-spacer{flex:1}
+  .sb-hide{display:none}
+  @media(min-width:640px){.sb-hide{display:flex}}
+
+  /* language toggle */
+  .langtoggle{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .langtoggle button{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:6px 14px;background:transparent;color:var(--muted);border:0;cursor:pointer}
+  .langtoggle button.active{background:var(--warn);color:#14181e;font-weight:600}
+
+  /* ── hero ───────────────────────────────── */
+  .hero{padding:88px 0 56px}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--warn);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+  .hero p.lede{max-width:640px;margin-top:22px;color:var(--muted);font-size:1.08rem}
+  .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:11px 20px;border-radius:4px;border:1px solid var(--line);color:var(--text)}
+  .btn:hover{border-color:var(--warn);text-decoration:none}
+  .btn.primary{background:var(--warn);border-color:var(--warn);color:#14181e;font-weight:600}
+  .btn.primary:hover{filter:brightness(1.08)}
+
+  /* telemetry strip — the signature */
+  .telemetry{margin-top:56px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:720px){.telemetry{grid-template-columns:repeat(4,1fr)}}
+  .tcell{padding:20px 22px;border-top:1px solid var(--line)}
+  .tcell:nth-child(-n+2){border-top:0}
+  @media(min-width:720px){.tcell{border-top:0;border-left:1px solid var(--line)}.tcell:first-child{border-left:0}}
+  .tcell .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .tcell .v{font-family:var(--mono);font-size:1.5rem;font-weight:600;margin-top:6px;color:var(--run)}
+  .tcell .u{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:4px}
+
+  /* ── sections ───────────────────────────── */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .sec-label::before{content:"// ";color:var(--warn)}
+  h2{font-size:1.7rem;font-weight:700;margin-bottom:28px;letter-spacing:-.01em}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:1fr;gap:6px 32px;padding:26px 0;border-top:1px dashed var(--line)}
+  .job:first-of-type{border-top:0;padding-top:0}
+  @media(min-width:720px){.job{grid-template-columns:180px 1fr}}
+  .job .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+  .job h3{font-size:1.12rem;font-weight:600}
+  .job .org{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+  .job ul{list-style:none;margin-top:6px}
+  .job li{position:relative;padding-left:20px;margin-bottom:8px;color:#c4ccd6}
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--warn);font-size:.8rem;top:3px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card:hover{border-color:#3d4956}
+  .card .status{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--run);display:flex;align-items:center;gap:7px}
+  .card .status .led{width:6px;height:6px}
+  .card h3{font-size:1.1rem;font-weight:600}
+  .card p{color:#b8c1cc;font-size:.95rem;flex:1}
+  .card .stack{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .card a.repo{font-family:var(--mono);font-size:12.5px}
+
+  /* skills */
+  .skillrow{display:grid;grid-template-columns:1fr;gap:4px 24px;padding:13px 0;border-top:1px dashed var(--line)}
+  .skillrow:first-of-type{border-top:0}
+  @media(min-width:640px){.skillrow{grid-template-columns:220px 1fr}}
+  .skillrow .k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--warn);text-transform:uppercase;padding-top:3px}
+  .skillrow .v{color:#c4ccd6}
+
+  /* education */
+  .edu{padding:16px 0;border-top:1px dashed var(--line)}
+  .edu:first-of-type{border-top:0}
+  .edu h3{font-size:1.05rem;font-weight:600}
+  .edu .meta{color:var(--muted);font-size:.92rem}
+  .edu p{color:#b8c1cc;font-size:.95rem;margin-top:6px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 64px}
+  footer .contactline{font-size:1.25rem;font-weight:600;margin-bottom:18px}
+  footer .links{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:13.5px}
+  footer .fine{margin-top:34px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="statusbar">
+  <div class="wrap">
+    <span class="sb-item"><span class="led" aria-hidden="true"></span>SYS.STATUS: <span class="en">AVAILABLE</span><span class="de">VERFÜGBAR</span></span>
+    <span class="sb-item sb-hide">LOC: BAMBERG.DE</span>
+    <span class="sb-item sb-hide">UPTIME: 7+ <span class="en">YRS</span><span class="de">JAHRE</span></span>
+    <span class="sb-spacer"></span>
+    <nav class="langtoggle" aria-label="Language">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-de" onclick="setLang('de')">DE</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow"><span class="en">Senior Software Engineer · Flutter &amp; Industrial HMI</span><span class="de">Senior Software Entwickler · Flutter &amp; Industrielle HMI</span></p>
+    <h1>Tanvir Siddique</h1>
+    <p class="lede">
+      <span class="en">I build software that runs factories. From a Flutter HMI controlling shuttle systems at 7 European sites to full-stack apps in Node.js and TypeScript — I work at the point where code meets Siemens PLCs, real-time telemetry, and people who need interfaces that never fail.</span>
+      <span class="de">Ich baue Software, die Fabriken steuert. Von einem Flutter-HMI für Shuttle-Systeme an 7 europäischen Standorten bis zu Full-Stack-Anwendungen mit Node.js und TypeScript — ich arbeite dort, wo Code auf Siemens-SPS, Echtzeit-Telemetrie und Menschen trifft, die auf zuverlässige Oberflächen angewiesen sind.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:siddique.cs.bd@gmail.com"><span class="en">Get in touch</span><span class="de">Kontakt aufnehmen</span></a>
+      <a class="btn" href="https://github.com/tanviruni" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/taanve" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <!-- signature telemetry strip -->
+    <div class="telemetry" role="list" aria-label="Key figures">
+      <div class="tcell" role="listitem"><div class="k"><span class="en">Sites in production</span><span class="de">Produktive Standorte</span></div><div class="v">7</div></div>
+      <div class="tcell" role="listitem"><div class="k"><span class="en">UI rendering</span><span class="de">UI-Rendering</span></div><div class="v">+70<span class="u">%</span></div></div>
+      <div class="tcell" role="listitem"><div class="k"><span class="en">PLC reliability</span><span class="de">SPS-Zuverlässigkeit</span></div><div class="v">+60<span class="u">%</span></div></div>
+      <div class="tcell" role="listitem"><div class="k"><span class="en">Years experience</span><span class="de">Jahre Erfahrung</span></div><div class="v">7+</div></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="sec-label"><span class="en">Experience</span><span class="de">Berufserfahrung</span></p>
+    <h2><span class="en">Where I've shipped</span><span class="de">Was ich ausgeliefert habe</span></h2>
+
+    <div class="job">
+      <div class="when">10/2021 – 12/2025</div>
+      <div>
+        <h3><span class="en">Head of Software Development / Senior Software Developer</span><span class="de">Leiter Softwareentwicklung / Senior Softwareentwickler</span></h3>
+        <div class="org">Rocket Solution GmbH · Wächtersbach</div>
+        <ul>
+          <li><span class="en">Led the development team and owned architecture, core development, and releases of the Rocket HMI at 7 customer sites across Europe.</span><span class="de">Leitung des Entwicklungsteams sowie Verantwortung für Architektur, Kernentwicklung und Releases des Rocket HMI an 7 Kundenstandorten in Europa.</span></li>
+          <li><span class="en">Rebuilt the shuttle-system control UI in Flutter — over 70% faster rendering and a substantially more intuitive operator workflow.</span><span class="de">Neuaufbau der Shuttle-System-Steuerungsoberfläche in Flutter — über 70 % schnelleres Rendering und ein deutlich intuitiverer Bediener-Workflow.</span></li>
+          <li><span class="en">Migrated PLC communication from OPC UA to TCP/IP with AGLink, lifting Siemens S7 integration reliability by 60%.</span><span class="de">Migration der SPS-Kommunikation von OPC UA auf TCP/IP mit AGLink — 60 % höhere Zuverlässigkeit der Siemens-S7-Integration.</span></li>
+          <li><span class="en">Introduced live video streaming and scanner integration — features new to the shuttle-system HMI category.</span><span class="de">Einführung von Live-Videostreaming und Scanner-Integration — Funktionen, die es in Shuttle-System-HMIs zuvor nicht gab.</span></li>
+          <li><span class="en">Shipped Windows, Android, and iOS from one Flutter codebase; established code review, test strategy, and CI/CD across the team.</span><span class="de">Auslieferung für Windows, Android und iOS aus einer Flutter-Codebasis; Etablierung von Code Review, Teststrategie und CI/CD im Team.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">10/2020 – 09/2021</div>
+      <div>
+        <h3><span class="en">Software Developer</span><span class="de">Softwareentwickler</span></h3>
+        <div class="org">Rocket Solution GmbH · Wächtersbach</div>
+        <ul>
+          <li><span class="en">Built the Rocket HMI from scratch in Flutter for real-time monitoring and control of shuttle systems — in production for over four years.</span><span class="de">Entwicklung des Rocket HMI von Grund auf in Flutter zur Echtzeit-Überwachung und -Steuerung von Shuttle-Systemen — seit über vier Jahren produktiv im Einsatz.</span></li>
+          <li><span class="en">Implemented the backend on Raspberry Pi 4 (Linux) talking to Siemens S7-1500 PLCs via OPC UA.</span><span class="de">Implementierung des Backends auf Raspberry Pi 4 (Linux) mit Anbindung an Siemens S7-1500 SPS über OPC UA.</span></li>
+          <li><span class="en">Wrote the unit test suite that guaranteed data integrity through the first customer rollout.</span><span class="de">Erstellung der Unit-Test-Suite, die die Datenintegrität während des ersten Kunden-Rollouts sicherstellte.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">11/2018 – 06/2020</div>
+      <div>
+        <h3><span class="en">Working Student, Software Development</span><span class="de">Werkstudent, Softwareentwicklung</span></h3>
+        <div class="org">Evosoft GmbH · <span class="en">Nuremberg</span><span class="de">Nürnberg</span></div>
+        <ul>
+          <li><span class="en">Built the TPI Next Online Test Assessment tool end-to-end (AngularJS, Node.js, MongoDB) for QA engineers.</span><span class="de">Eigenständige Entwicklung des Tools TPI Next Online Test Assessment (AngularJS, Node.js, MongoDB) für QA-Engineers.</span></li>
+          <li><span class="en">Worked with the data science team on fault prediction for the Siemens Climatix AHU using two years of sensor data.</span><span class="de">Mitarbeit im Data-Science-Team an Fehlerprognosen für die Siemens Climatix AHU auf Basis von zwei Jahren Sensordaten.</span></li>
+          <li><span class="en">Designed CI/CD pipelines for fully automated build, test, and deployment.</span><span class="de">Konzeption von CI/CD-Pipelines für vollautomatisierten Build, Test und Deployment.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="sec-label"><span class="en">Projects</span><span class="de">Projekte</span></p>
+    <h2><span class="en">Selected work</span><span class="de">Ausgewählte Arbeiten</span></h2>
+    <div class="grid">
+      <article class="card">
+        <div class="status"><span class="led" aria-hidden="true"></span><span class="en">IN PRODUCTION · 7 SITES</span><span class="de">PRODUKTIV · 7 STANDORTE</span></div>
+        <h3>Rocket HMI</h3>
+        <p><span class="en">Flutter HMI for real-time monitoring and control of warehouse shuttle systems. Live telemetry from Siemens S7-1500 PLCs over TCP/IP (AGLink), video streaming, scanner integration — deployed on Windows, Android, and iOS from a single codebase.</span><span class="de">Flutter-HMI zur Echtzeit-Überwachung und -Steuerung von Shuttle-Systemen im Lager. Live-Telemetrie von Siemens S7-1500 SPS über TCP/IP (AGLink), Videostreaming, Scanner-Anbindung — ausgeliefert auf Windows, Android und iOS aus einer Codebasis.</span></p>
+        <div class="stack">Flutter · Dart · BLoC · AGLink · TCP/IP · MQTT · SQL</div>
+      </article>
+
+      <article class="card">
+        <div class="status"><span class="led" aria-hidden="true"></span><span class="en">IN PRODUCTION</span><span class="de">PRODUKTIV</span></div>
+        <h3>Rocket Manufacturing App</h3>
+        <p><span class="en">Manufacturing companion app with ThingsBoard integration for end-to-end IoT monitoring of production equipment.</span><span class="de">Manufacturing-App mit ThingsBoard-Anbindung für durchgängiges IoT-Monitoring von Produktionsanlagen.</span></p>
+        <div class="stack">Flutter · ThingsBoard · IoT Telemetry</div>
+      </article>
+
+      <article class="card">
+        <div class="status" style="color:var(--warn)"><span class="en">OPEN SOURCE</span><span class="de">OPEN SOURCE</span></div>
+        <h3>Receipt Intelligence System</h3>
+        <p><span class="en">Full-stack receipt processing: Node.js/TypeScript backend with Express, Prisma, and Tesseract.js OCR, plus a Flutter Web frontend in clean architecture with BLoC. Async OCR pipeline and SHA-256 duplicate detection.</span><span class="de">Full-Stack-Belegverarbeitung: Node.js/TypeScript-Backend mit Express, Prisma und Tesseract.js-OCR sowie ein Flutter-Web-Frontend in Clean Architecture mit BLoC. Asynchrone OCR-Pipeline und SHA-256-Duplikaterkennung.</span></p>
+        <div class="stack">TypeScript · Node.js · Express · Prisma · Flutter Web</div>
+        <a class="repo" href="https://github.com/tanviruni/receipt-intelligence-system" target="_blank" rel="noopener">github.com/tanviruni/receipt-intelligence-system →</a>
+      </article>
+
+      <article class="card">
+        <div class="status" style="color:var(--muted)"><span class="en">UNIVERSITY PROJECT</span><span class="de">UNI-PROJEKT</span></div>
+        <h3>Career Tinder</h3>
+        <p><span class="en">Matching engine pairing job seekers and employers by skill overlap, using Boyer-Moore search, EdgeRank, and Merge Sort to rank matches.</span><span class="de">Matching-Engine, die Jobsuchende und Arbeitgeber nach Skill-Übereinstimmung zusammenführt — mit Boyer-Moore-Suche, EdgeRank und Merge Sort zur Priorisierung.</span></p>
+        <div class="stack">React.js · Firebase</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="sec-label"><span class="en">Skills</span><span class="de">Kenntnisse</span></p>
+    <h2><span class="en">Technical stack</span><span class="de">Technischer Stack</span></h2>
+    <div class="skillrow"><div class="k">Mobile / Cross-Platform</div><div class="v">Flutter, Dart, Android, iOS, Windows, BLoC, Platform Channels</div></div>
+    <div class="skillrow"><div class="k">Frontend</div><div class="v">TypeScript, JavaScript, Angular, React, HTML5, CSS</div></div>
+    <div class="skillrow"><div class="k">Backend</div><div class="v">Node.js, Python, REST APIs, Firebase, Raspberry Pi (Linux)</div></div>
+    <div class="skillrow"><div class="k"><span class="en">Industrial / IoT</span><span class="de">Industrie / IoT</span></div><div class="v">Siemens S7-1500, OPC UA, TCP/IP, AGLink, ThingsBoard, MQTT, <span class="en">HMI design</span><span class="de">HMI-Design</span></div></div>
+    <div class="skillrow"><div class="k"><span class="en">Data</span><span class="de">Daten</span></div><div class="v">SQL, NoSQL, MongoDB, Firebase Realtime DB</div></div>
+    <div class="skillrow"><div class="k">DevOps</div><div class="v">Git, GitHub, GitLab, CI/CD, Jira, Agile/Scrum</div></div>
+    <div class="skillrow"><div class="k">Data Science</div><div class="v"><span class="en">Python, predictive modelling, regression &amp; classification, fault detection</span><span class="de">Python, prädiktive Modellierung, Regression &amp; Klassifikation, Fehlererkennung</span></div></div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="sec-label"><span class="en">Education</span><span class="de">Ausbildung</span></p>
+    <h2><span class="en">Academic background</span><span class="de">Akademischer Hintergrund</span></h2>
+    <div class="edu">
+      <h3>M.Sc. International Software Systems Science</h3>
+      <div class="meta">Otto-Friedrich-Universität Bamberg · 2018 – 2021</div>
+      <p><span class="en">Thesis: fault detection of air filters in air handling units — a data-driven approach with regression and classification models (Python).</span><span class="de">Masterarbeit: Fehlererkennung von Luftfiltern in Lüftungsgeräten — datengetriebener Ansatz mit Regressions- und Klassifikationsmodellen (Python).</span></p>
+    </div>
+    <div class="edu">
+      <h3>B.Sc. Computer Science and Engineering</h3>
+      <div class="meta">University of Chittagong · 2011 – 2015</div>
+      <p><span class="en">Competitive programmer: 1st place CU IUPC 2013, 3rd place IUT IUPC 2012 and IIUC IUPC 2014.</span><span class="de">Wettkampfprogrammierer: 1. Platz CU IUPC 2013, 3. Platz IUT IUPC 2012 und IIUC IUPC 2014.</span></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <p class="sec-label"><span class="en">Contact</span><span class="de">Kontakt</span></p>
+    <p class="contactline"><span class="en">Open to senior Flutter, full-stack, and industrial software roles.</span><span class="de">Offen für Senior-Positionen in Flutter, Full-Stack und Industriesoftware.</span></p>
+    <div class="links">
+      <a href="mailto:siddique.cs.bd@gmail.com">siddique.cs.bd@gmail.com</a>
+      <a href="https://github.com/tanviruni" target="_blank" rel="noopener">github.com/tanviruni</a>
+      <a href="https://www.linkedin.com/in/taanve" target="_blank" rel="noopener">linkedin.com/in/taanve</a>
+    </div>
+    <p class="fine">© <span id="year"></span> Tanvir Siddique · Bamberg, <span class="en">Germany</span><span class="de">Deutschland</span> · <span class="en">Built by hand, runs anywhere — like good HMI software.</span><span class="de">Von Hand gebaut, läuft überall — wie gute HMI-Software.</span></p>
+  </footer>
+
+</main>
+
+<script>
+  function setLang(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.getElementById('btn-de').classList.toggle('active', l==='de');
+    try{localStorage.setItem('lang', l);}catch(e){}
+  }
+  try{
+    var saved = localStorage.getItem('lang');
+    if(saved==='de'||saved==='en') setLang(saved);
+    else if((navigator.language||'').toLowerCase().startsWith('de')) setLang('de');
+  }catch(e){}
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
